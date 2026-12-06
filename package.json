@@ -23,7 +23,8 @@
     "prepublishOnly": "npm run build",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:integration": "vitest run --config vitest.integration.config.ts --coverage"
+    "test:integration": "vitest run --config vitest.integration.config.ts --coverage",
+    "lint": "oxlint && prettier --check ."
   },
   "keywords": [
     "s3",
@@ -34,7 +35,10 @@
     "nestjs"
   ],
   "prettier": {
-    "printWidth": 120
+    "arrowParens": "avoid",
+    "printWidth": 120,
+    "singleQuote": true,
+    "trailingComma": "es5"
   },
   "engines": {
     "node": ">=22"
@@ -44,17 +48,14 @@
     "@aws-sdk/types": "*"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^22.19.19",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^10.4.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.8.3",
     "testcontainers": "^12.0.0",
     "tsdown": "^0.23.8",
     "typescript": "^7.0.2",
-    "typescript-eslint": "^8.59.4",
     "vitest": "^5.1.2"
   }
 }

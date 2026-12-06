@@ -3,18 +3,18 @@
 ![node-version](https://img.shields.io/node/v/s3-serve?style=plastic) ![CI/CD](https://github.com/AbdBarho/s3-serve/actions/workflows/node.js.yml/badge.svg)
 [![npm version](https://badge.fury.io/js/s3-serve.svg)](https://badge.fury.io/js/s3-serve)
 
-
-
 A node utility for serving files from S3. Compatible with Express, Fastify, NestJs, and more.
 
 Small & flexible. You decide what and how to send and receive.
 
 ## Install
+
 ```bash
 npm install s3-serve --save
 ```
 
-This library has a *peer* dependency on `@aws-sdk/client-s3`, if not already installed, use the following:
+This library has a _peer_ dependency on `@aws-sdk/client-s3`, if not already installed, use the following:
+
 ```bash
 npm install @aws-sdk/client-s3 --save
 ```
@@ -22,6 +22,7 @@ npm install @aws-sdk/client-s3 --save
 ## Getting Started
 
 Minimal express example:
+
 ```js
 import express from 'express';
 import { S3Client } from '@aws-sdk/client-s3';
@@ -46,8 +47,6 @@ More elaborate example [at the end!](#complex-example)
 
 This library aims to be flexible by giving the developer full control over the inputs and outputs of each request, while also reducing the amount of boilerplate required when working with `@aws-sdk/s3-client`.
 
-
-
 ## API
 
 ### **s3Get**
@@ -59,12 +58,10 @@ Executes a [GetObjectCommand](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/la
 Note: `s3Get` does neither cache nor store anything in memory, the requested file in `S3Response.body` is a `Readable` stream that can be piped as a response.
 
 ### **extractGetArgs**
+
 _extractGetArgs(headers: object): object_
 
 Extracts and converts relevant headers from a request, so they can be fed into `s3Get`'s `GetObjectCommandInput`.
-
-
-
 
 ## Complex example
 
