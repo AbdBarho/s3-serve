@@ -13,3 +13,4 @@ updates:
       all:
         patterns:
           - '*'
+        update-types: ['minor', 'patch']
